@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Successful - Smart Hospital</title>
+        <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+    <div class="container">
+        <div class="success-icon">✅</div>
+        <h2>Operation Successful!</h2>
+        <p th:if="${message}" th:text="${message}"></p>
+
+        <div class="details" th:if="${appointmentId}">
+            <p><strong>Appointment ID:</strong> <span th:text="${appointmentId}"></span></p>
+            <p>Your appointment has been confirmed. Check your email for details.</p>
+        </div>
+
+        <div class="details" th:if="${recordId}">
+            <p><strong>Record ID:</strong> <span th:text="${recordId}"></span></p>
+            <p>Medical record created successfully.</p>
+        </div>
+
+        <a href="/" class="btn btn-secondary">Go to Home</a>
+    </div>
+</body>
+</html>

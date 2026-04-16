@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Details - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>Bill Details</h1>
+</header>
+
+<div class="container">
+    <div th:if="${bill == null}" class="error">Bill not found.</div>
+    <div th:if="${bill != null}" class="bill-card">
+        <h2>Bill #<span th:text="${bill.id}"></span></h2>
+        <div class="row">
+            <div class="label">Doctor</div>
+            <div class="value" th:text="${doctorName}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Appointment Date</div>
+            <div class="value" th:text="${bill.billDate != null ? #temporals.format(bill.billDate, 'yyyy-MM-dd HH:mm') : '-'}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Consultation Charge</div>
+            <div class="value" th:text="${bill.consultationCharge}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Total Amount</div>
+            <div class="value" th:text="${bill.totalAmount}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Payment Status</div>
+            <div class="value">
+                <span th:if="${bill.paymentStatus == 'PENDING'}" class="status-pending">Pending</span>
+                <span th:if="${bill.paymentStatus == 'PAID'}" class="status-paid">Paid</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="label">Bill Date</div>
+            <div class="value" th:text="${#temporals.format(bill.billDate, 'yyyy-MM-dd HH:mm')}"></div>
+        </div>
+
+        <form th:if="${bill.paymentStatus == 'PENDING'}" class="payment-form" th:action="@{/billing/pay/{billId}(billId=${bill.id})}" method="post">
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" name="paymentMethod" required>
+                    <option value="CASH">Cash</option>
+                    <option value="CARD">Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="ONLINE">Online</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-pay">Pay Bill</button>
+        </form>
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="/billing/patient/my">Back to My Bills</a>
+    </div>
+</div>
+</body>
+</html>

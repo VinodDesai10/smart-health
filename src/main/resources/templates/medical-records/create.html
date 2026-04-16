@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Medical Record - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>Create Medical Record</h1>
+</header>
+<div class="container">
+    <p class="muted" th:if="${doctor}" th:text="'Logged in doctor: ' + ${doctor.firstName} + ' ' + ${doctor.lastName}"></p>
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+    <form id="medicalRecordForm" th:action="@{/medical-records/create}" method="post" th:object="${medicalRecord}">
+        <div class="form-group">
+            <label for="patientSearch">Patient Name</label>
+            <input type="text" id="patientSearch" list="patientsList" placeholder="Type patient name and select" th:value="${selectedPatientDisplay}" required>
+            <input type="hidden" id="patientId" th:field="*{patientId}">
+            <datalist id="patientsList">
+                <option th:each="patient : ${patients}"
+                        th:value="${patient.firstName + ' ' + patient.lastName}"
+                        th:attr="data-patient-id=${patient.id}"></option>
+            </datalist>
+        </div>
+        <div class="form-group">
+            <label for="diagnosis">Diagnosis</label>
+            <textarea id="diagnosis" th:field="*{diagnosis}" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="treatment">Treatment</label>
+            <textarea id="treatment" th:field="*{treatment}"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="prescription">Prescription</label>
+            <textarea id="prescription" th:field="*{prescription}"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" th:field="*{notes}"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="reportFile">Report File</label>
+            <input type="text" id="reportFile" th:field="*{reportFile}">
+        </div>
+        <button type="submit" class="btn">Save Record</button>
+    </form>
+    <div class="actions">
+        <a class="btn btn-secondary" href="/medical-records/doctor/my">Back to My Records</a>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const patientSearch = document.getElementById('patientSearch');
+        const patientId = document.getElementById('patientId');
+        const form = document.getElementById('medicalRecordForm');
+        const options = document.querySelectorAll('#patientsList option');
+        const patientLookup = {};
+
+        options.forEach(function (option) {
+            const key = option.value.trim().toLowerCase();
+            if (!patientLookup[key]) {
+                patientLookup[key] = [];
+            }
+            patientLookup[key].push(option.getAttribute('data-patient-id'));
+        });
+
+        function syncPatientId() {
+            const key = patientSearch.value.trim().toLowerCase();
+            const ids = patientLookup[key] || [];
+            patientId.value = ids.length === 1 ? ids[0] : '';
+        }
+
+        patientSearch.addEventListener('input', syncPatientId);
+        patientSearch.addEventListener('change', syncPatientId);
+        form.addEventListener('submit', function (event) {
+            syncPatientId();
+            if (!patientId.value) {
+                event.preventDefault();
+                alert('Please select a valid patient name from the list.');
+            }
+        });
+
+        syncPatientId();
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Booked - Smart Hospital</title>
+        <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<div class="wrap">
+    <div class="card">
+        <h1>Appointment Requested</h1>
+        <p>Your appointment has been created successfully.</p>
+        <p>Status: <strong>PENDING</strong></p>
+        <div class="id" th:text="'Appointment ID: ' + ${appointmentId}">Appointment ID</div>
+        <div class="actions">
+            <a class="btn btn-primary" href="/appointments/list">View My Appointments</a>
+            <a class="btn btn-secondary" href="/appointments/book">Book Another</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

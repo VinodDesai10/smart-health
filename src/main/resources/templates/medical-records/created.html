@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Created - Smart Hospital</title>
+        <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<div class="container">
+    <div class="success" th:if="${message}" th:text="${message}"></div>
+    <p th:if="${recordId}" th:text="'Record ID: ' + ${recordId}"></p>
+    <a class="btn" href="/medical-records/doctor/my">Back to Records</a>
+</div>
+</body>
+</html>

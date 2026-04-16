@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Reports - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>System Reports</h1>
+</header>
+<div class="container">
+    <div class="card"><strong>Total Patients:</strong> <span th:text="${patientCount}"></span></div>
+    <div class="card"><strong>Total Doctors:</strong> <span th:text="${doctorCount}"></span></div>
+    <div class="card"><strong>Total Appointments:</strong> <span th:text="${appointmentCount}"></span></div>
+    <div class="card"><strong>Total Billing Amount:</strong> <span th:text="${totalBillAmount}"></span></div>
+    <div class="card"><a href="/admin/dashboard">Back to Dashboard</a> | <a href="/auth/logout">Logout</a></div>
+</div>
+</body>
+</html>

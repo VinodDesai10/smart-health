@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Medical Records - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>My Medical Records</h1>
+</header>
+<div class="container">
+    <h2>History</h2>
+    <p class="muted" th:if="${patientName}" th:text="'Patient: ' + ${patientName}"></p>
+    <table th:if="${records != null and !records.isEmpty()}">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Doctor</th>
+                <th>Diagnosis</th>
+                <th>View</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="record : ${records}">
+                <td th:text="${#temporals.format(record.recordDate, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${doctorNames[record.doctorId]}"></td>
+                <td th:text="${record.diagnosis}"></td>
+                <td><a class="btn" th:href="@{/medical-records/{id}(id=${record.id})}">View</a></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="empty" th:if="${records == null or records.isEmpty()}">No medical records found yet.</div>
+</div>
+</body>
+</html>

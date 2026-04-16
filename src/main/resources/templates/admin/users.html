@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Users - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>Manage Users</h1>
+</header>
+<div class="container">
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.username}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.userType}"></td>
+                <td th:text="${user.active ? 'Active' : 'Inactive'}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="header-actions"><a href="/admin/dashboard">Back to Dashboard</a><a href="/auth/logout">Logout</a></p>
+</div>
+</body>
+</html>

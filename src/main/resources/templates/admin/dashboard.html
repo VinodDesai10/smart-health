@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header>
+        <h1>🔐 Admin Dashboard</h1>
+        <div class="header-actions">
+            <a class="btn-logout" href="/auth/logout">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 th:text="${totalPatients}"></h3>
+                <p>Total Patients</p>
+            </div>
+            <div class="stat-card">
+                <h3 th:text="${totalDoctors}"></h3>
+                <p>Total Doctors</p>
+            </div>
+            <div class="stat-card">
+                <h3 th:text="${totalAppointments}"></h3>
+                <p>Total Appointments</p>
+            </div>
+            <div class="stat-card">
+                <h3 th:text="${totalBills}"></h3>
+                <p>Total Bills</p>
+            </div>
+        </div>
+
+        <div class="admin-links">
+            <a href="/admin/users">Manage Users</a>
+            <a href="/admin/appointments">View All Appointments</a>
+            <a href="/admin/reports">Generate Reports</a>
+        </div>
+    </div>
+</body>
+</html>

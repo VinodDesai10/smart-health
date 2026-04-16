@@ -1,0 +1,24 @@
+@startuml BillingActivity
+title Billing & Payment - Activity Diagram
+
+start
+:Doctor Completes Consultation;
+:System Triggers Bill Generation;
+:Admin Enters Consultation & Treatment Charges;
+:System Selects Billing Strategy;
+if (Has Insurance?) then (Yes)
+    :Apply Insurance Discount (20%);
+else (No)
+    :Apply Standard Billing;
+endif
+:System Calculates Total Amount;
+:System Creates Bill with PENDING Status;
+:System Sends Bill to Patient;
+:Patient Receives Bill Notification;
+:Patient Pays Bill;
+:System Processes Payment;
+:System Updates Bill Status to PAID;
+:Patient Receives Payment Confirmation;
+end
+
+@enduml

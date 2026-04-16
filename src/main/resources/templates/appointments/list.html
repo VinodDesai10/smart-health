@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+    <header>
+        <h1>Your Appointments</h1>
+    </header>
+
+    <div class="container">
+        <div th:if="${message}" class="message" th:text="${message}"></div>
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="appointment : ${appointments}">
+                    <td th:text="${appointment.appointmentDate}"></td>
+                    <td th:text="${appointment.appointmentTime}"></td>
+                    <td th:text="${patientNames[appointment.patientId]}"></td>
+                    <td th:text="${doctorNames[appointment.doctorId]}"></td>
+                    <td>
+                        <span th:if="${appointment.status == 'PENDING'}" class="status-pending">Pending</span>
+                        <span th:if="${appointment.status == 'CONFIRMED'}" class="status-confirmed">Confirmed</span>
+                        <span th:if="${appointment.status == 'COMPLETED'}" class="status-completed">Completed</span>
+                        <span th:if="${appointment.status == 'CANCELLED'}" class="status-cancelled">Cancelled</span>
+                        <span th:if="${appointment.status == 'REJECTED'}" class="status-rejected">Rejected</span>
+                    </td>
+                    <td>
+                        <div class="appointment-actions">
+                            <form th:if="${isDoctor and appointment.status == 'PENDING'}" th:action="@{/appointments/doctor/confirm/{id}(id=${appointment.id})}" method="post" class="inline-form">
+                                <button type="submit" class="btn">Confirm</button>
+                            </form>
+                            <form th:if="${isDoctor and appointment.status == 'PENDING'}" th:action="@{/appointments/doctor/reject/{id}(id=${appointment.id})}" method="post" class="inline-form">
+                                <button type="submit" class="btn btn-danger">Reject</button>
+                            </form>
+                            <a th:if="${!isDoctor and appointment.status == 'PENDING'}" th:href="@{/appointments/cancel/{id}(id=${appointment.id})}" class="btn btn-danger">Cancel</a>
+                            <form th:if="${isReceptionist and appointment.status == 'CONFIRMED'}" th:action="@{/appointments/receptionist/complete/{id}(id=${appointment.id})}" method="post" class="inline-form">
+                                <button type="submit" class="btn">Mark Completed</button>
+                            </form>
+                            <form th:if="${isReceptionist and appointment.status == 'COMPLETED' and !billsByAppointment[appointment.id]}" th:action="@{/billing/receptionist/generate/{appointmentId}(appointmentId=${appointment.id})}" method="post" class="inline-form">
+                                <input type="hidden" name="treatmentCharge" value="0" />
+                                <button type="submit" class="btn">Generate Bill</button>
+                            </form>
+                            <span th:if="${isReceptionist and appointment.status == 'COMPLETED' and billsByAppointment[appointment.id]}" class="bill-note">Bill Generated</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:if="${!isDoctor}" href="/appointments/book" class="btn">Book New Appointment</a>
+    </div>
+</body>
+</html>

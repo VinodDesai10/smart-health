@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Record - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>Medical Record Details</h1>
+</header>
+<div class="container">
+    <div th:if="${record == null}" class="error">Medical record not found.</div>
+    <div th:if="${record != null}" class="card">
+        <div class="row">
+            <div class="label">Patient</div>
+            <div class="value" th:text="${patientName}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Doctor</div>
+            <div class="value" th:text="${doctorName}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Diagnosis</div>
+            <div class="value" th:text="${record.diagnosis}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Treatment</div>
+            <div class="value" th:text="${record.treatment}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Prescription</div>
+            <div class="value" th:text="${record.prescription}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Notes</div>
+            <div class="value" th:text="${record.notes}"></div>
+        </div>
+        <div class="row">
+            <div class="label">Record Date</div>
+            <div class="value" th:text="${#temporals.format(record.recordDate, 'yyyy-MM-dd HH:mm')}"></div>
+        </div>
+        <div class="actions">
+            <a class="btn" th:if="${canEdit}" th:href="@{/medical-records/edit/{id}(id=${record.id})}">Edit Record</a>
+            <a class="btn btn-secondary" th:if="${isPatientViewer}" th:href="@{/medical-records/patient/my}">Back to My Records</a>
+            <a class="btn btn-secondary" th:if="${isDoctorViewer}" th:href="@{/medical-records/doctor/my}">Back to Doctor Records</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

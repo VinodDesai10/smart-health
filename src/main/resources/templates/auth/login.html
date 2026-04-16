@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>🏥 Smart Hospital Login</h2>
+
+        <div th:if="${param.success}" class="success">
+            ✅ Registration successful! Please login with your credentials.
+        </div>
+
+        <div th:if="${param.error}" class="error">
+            ❌ Invalid username or password. Please try again.
+        </div>
+
+        <form method="post" action="/auth/login">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account? <a href="/auth/register">Register here</a>
+        </div>
+    </div>
+</body>
+</html>

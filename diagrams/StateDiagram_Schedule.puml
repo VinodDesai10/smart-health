@@ -1,0 +1,14 @@
+@startuml DoctorScheduleStateDiagram
+title Doctor Schedule State Diagram
+
+[*] --> NotScheduled: Doctor Registered
+
+NotScheduled --> Available: Schedule Created
+Available --> Unavailable: Doctor Marks Off
+Available --> Booked: Appointment Confirmed
+Unavailable --> Available: Doctor Returns
+Booked --> Available: Appointment Completed
+
+Available --> [*]
+
+@enduml

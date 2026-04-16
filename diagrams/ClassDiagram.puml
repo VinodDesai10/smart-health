@@ -1,0 +1,156 @@
+@startuml ClassDiagram
+
+package "Models" {
+    abstract class User {
+        -id: String
+        -username: String
+        -password: String
+        -email: String
+        -phoneNumber: String
+        -userType: String
+        -active: boolean
+        +register()
+        +login()
+        +updateProfile()
+    }
+
+    class Patient {
+        -firstName: String
+        -lastName: String
+        -dateOfBirth: String
+        -gender: String
+        -address: String
+        -emergencyContact: String
+        +bookAppointment()
+        +viewMedicalRecords()
+        +cancelAppointment()
+    }
+
+    class Doctor {
+        -firstName: String
+        -lastName: String
+        -specialization: String
+        -licenseNumber: String
+        -consultationFee: double
+        -availability: String
+        +setAvailability()
+        +viewAppointments()
+        +updateMedicalRecord()
+    }
+
+    class Admin {
+        -firstName: String
+        -lastName: String
+        +manageUsers()
+        +generateReports()
+        +viewSystemStats()
+    }
+
+    class Receptionist {
+        -firstName: String
+        -lastName: String
+        +registerPatient()
+        +bookAppointment()
+        +generateBill()
+    }
+
+    class Appointment {
+        -id: String
+        -patientId: String
+        -doctorId: String
+        -appointmentDate: String
+        -appointmentTime: String
+        -status: String
+        +confirmAppointment()
+        +cancelAppointment()
+        +rescheduleAppointment()
+    }
+
+    class MedicalRecord {
+        -id: String
+        -patientId: String
+        -doctorId: String
+        -diagnosis: String
+        -treatment: String
+        -prescription: String
+        +addRecord()
+        +updateRecord()
+        +viewHistory()
+    }
+
+    class Bill {
+        -id: String
+        -patientId: String
+        -appointmentId: String
+        -consultationCharge: double
+        -treatmentCharge: double
+        -totalAmount: double
+        -paymentStatus: String
+        +generateBill()
+        +processPayment()
+    }
+
+    class Schedule {
+        -id: String
+        -doctorId: String
+        -dayOfWeek: String
+        -startTime: String
+        -endTime: String
+        -maxAppointmentsPerDay: int
+        +setSchedule()
+        +checkAvailability()
+    }
+}
+
+package "Services" {
+    interface BillingStrategy {
+        +calculateBill(double, double): double
+    }
+
+    class StandardBillingStrategy {
+        +calculateBill(double, double): double
+    }
+
+    class InsuranceBillingStrategy {
+        +calculateBill(double, double): double
+    }
+
+    interface AppointmentObserver {
+        +updateAppointment(String, String)
+    }
+
+    class PatientNotificationObserver {
+        +updateAppointment(String, String)
+    }
+
+    class DoctorNotificationObserver {
+        +updateAppointment(String, String)
+    }
+
+    class DatabaseConnectionManager {
+        -instance: DatabaseConnectionManager
+        -connectionString: String
+        +getInstance(): DatabaseConnectionManager
+    }
+}
+
+User <|-- Patient
+User <|-- Doctor
+User <|-- Admin
+User <|-- Receptionist
+
+Patient "1" -- "*" Appointment
+Doctor "1" -- "*" Appointment
+Patient "1" -- "*" MedicalRecord
+Doctor "1" -- "*" MedicalRecord
+Patient "1" -- "*" Bill
+Appointment "1" -- "1" Bill
+Doctor "1" -- "*" Schedule
+
+BillingStrategy <|-- StandardBillingStrategy
+BillingStrategy <|-- InsuranceBillingStrategy
+
+AppointmentObserver <|-- PatientNotificationObserver
+AppointmentObserver <|-- DoctorNotificationObserver
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml AppointmentActivity
+title Book Appointment - Activity Diagram
+
+start
+:Patient Logs In;
+:Patient Selects Doctor;
+:System Checks Doctor Availability;
+if (Doctor Available?) then (Yes)
+    :Patient Selects Date & Time;
+    :System Validates Slot;
+    if (Slot Available?) then (Yes)
+        :Patient Enters Reason for Visit;
+        :System Creates Appointment;
+        :System Changes Appointment Status to PENDING;
+        :System Notifies Patient & Doctor;
+        :Appointment Confirmed;
+        end
+    else (No)
+        :System Shows Error Message;
+        :Patient Tries Again;
+        goto appbookloop
+    endif
+else (No)
+    :System Shows Unavailable Message;
+    :Patient Selects Different Doctor;
+    label appbookloop
+    goto start
+endif
+
+@enduml

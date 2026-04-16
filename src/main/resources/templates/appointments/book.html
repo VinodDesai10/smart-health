@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+    <header>
+        <h1>Book Appointment</h1>
+    </header>
+
+    <div class="container">
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        <form id="appointmentForm" method="post" action="/appointments/book">
+            <div class="form-group" th:if="${!isReceptionist}">
+                <label for="patientName">Patient Name</label>
+                <input type="text" id="patientName" name="patientName" th:value="${currentUsername}" readonly>
+                <input type="hidden" id="patientId" name="patientId" th:value="${patientId}">
+            </div>
+            <div class="form-group" th:if="${isReceptionist}">
+                <label for="patientSearch">Patient Name</label>
+                <input type="text" id="patientSearch" list="patientsList" placeholder="Type patient name and select" th:value="${selectedPatientDisplay}" required>
+                <input type="hidden" id="patientIdReception" name="patientId" th:value="${patientId}">
+                <datalist id="patientsList">
+                    <option th:each="patient : ${patients}"
+                            th:value="${patient.firstName + ' ' + patient.lastName}"
+                            th:attr="data-patient-id=${patient.id}"></option>
+                </datalist>
+            </div>
+            <div class="form-group">
+                <label for="doctorId">Select Doctor</label>
+                <select id="doctorId" name="doctorId" required>
+                    <option value="">-- Select a Doctor --</option>
+                    <option th:each="doctor : ${doctors}" th:value="${doctor.id}" th:text="${doctor.firstName} + ' ' + ${doctor.lastName} + ' (' + ${doctor.specialization} + ')'"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="appointmentDate">Appointment Date</label>
+                <input type="date" id="appointmentDate" name="appointmentDate" required>
+            </div>
+            <div class="form-group">
+                <label for="appointmentTime">Appointment Time</label>
+                <input type="time" id="appointmentTime" name="appointmentTime" required>
+            </div>
+            <div class="form-group">
+                <label for="durationMinutes">Duration (minutes)</label>
+                <input type="number" id="durationMinutes" name="durationMinutes" min="5" step="5" value="30" required>
+            </div>
+            <div class="form-group">
+                <label for="reason">Reason for Visit</label>
+                <textarea id="reason" name="reason" required></textarea>
+            </div>
+            <button type="submit">Book Appointment</button>
+        </form>
+    </div>
+
+    <script th:if="${isReceptionist}">
+        (function () {
+            const appointmentForm = document.getElementById('appointmentForm');
+            const patientSearch = document.getElementById('patientSearch');
+            const patientId = document.getElementById('patientIdReception');
+            const options = document.querySelectorAll('#patientsList option');
+            const patientLookup = {};
+
+            options.forEach(function (option) {
+                const key = option.value.trim().toLowerCase();
+                if (!patientLookup[key]) {
+                    patientLookup[key] = [];
+                }
+                patientLookup[key].push(option.getAttribute('data-patient-id'));
+            });
+
+            function syncPatientId() {
+                const key = patientSearch.value.trim().toLowerCase();
+                const ids = patientLookup[key] || [];
+                patientId.value = ids.length === 1 ? ids[0] : '';
+            }
+
+            patientSearch.addEventListener('input', syncPatientId);
+            patientSearch.addEventListener('change', syncPatientId);
+            appointmentForm.addEventListener('submit', function (event) {
+                syncPatientId();
+                if (!patientId.value) {
+                    event.preventDefault();
+                    alert('Please select a valid patient name from suggestions.');
+                }
+            });
+            syncPatientId();
+        })();
+    </script>
+</body>
+</html>

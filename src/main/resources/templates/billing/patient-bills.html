@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bills - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>My Bills</h1>
+</header>
+
+<div class="container">
+    <h2>Billing History</h2>
+    <p class="muted" th:if="${patientId}" th:text="'Patient ID: ' + ${patientId}"></p>
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <table th:if="${bills != null and !bills.isEmpty()}">
+        <thead>
+            <tr>
+                <th>Bill ID</th>
+                <th>Doctor</th>
+                <th>Consultation</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>View</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="bill : ${bills}">
+                <td th:text="${bill.id}"></td>
+                <td th:text="${billDoctorNames[bill.id]}"></td>
+                <td th:text="${bill.consultationCharge}"></td>
+                <td th:text="${bill.totalAmount}"></td>
+                <td>
+                    <span th:if="${bill.paymentStatus == 'PENDING'}" class="status-pending">Pending</span>
+                    <span th:if="${bill.paymentStatus == 'PAID'}" class="status-paid">Paid</span>
+                </td>
+                <td th:text="${#temporals.format(bill.billDate, 'yyyy-MM-dd HH:mm')}"></td>
+                <td><a class="btn" th:href="@{/billing/{billId}(billId=${bill.id})}">View</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="empty" th:if="${bills == null or bills.isEmpty()}">
+        No bills found yet for this patient.
+    </div>
+</div>
+</body>
+</html>

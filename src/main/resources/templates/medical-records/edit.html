@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Medical Record - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <a href="/dashboard" class="dashboard-float-btn">Go to Dashboard</a>
+<header>
+    <h1>Edit Medical Record</h1>
+</header>
+<div class="container">
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+    <form th:action="@{/medical-records/edit/{id}(id=${medicalRecord.id})}" method="post" th:object="${medicalRecord}">
+        <div class="form-group">
+            <label for="patientId">Patient ID</label>
+            <input type="text" id="patientId" th:field="*{patientId}" required>
+        </div>
+        <div class="form-group">
+            <label for="diagnosis">Diagnosis</label>
+            <textarea id="diagnosis" th:field="*{diagnosis}" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="treatment">Treatment</label>
+            <textarea id="treatment" th:field="*{treatment}"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="prescription">Prescription</label>
+            <textarea id="prescription" th:field="*{prescription}"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" th:field="*{notes}"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="reportFile">Report File</label>
+            <input type="text" id="reportFile" th:field="*{reportFile}">
+        </div>
+        <button type="submit" class="btn">Update Record</button>
+    </form>
+    <div class="actions">
+        <a class="btn btn-secondary" th:href="@{/medical-records/{id}(id=${medicalRecord.id})}">Cancel</a>
+    </div>
+</div>
+</body>
+</html>

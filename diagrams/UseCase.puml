@@ -1,0 +1,45 @@
+@startuml UseCase
+left to right direction
+
+actor Patient
+actor Doctor
+actor Admin
+actor Receptionist
+
+rectangle SmartHospital {
+    usecase UC1 as "Register/Login"
+    usecase UC2 as "Book Appointment"
+    usecase UC3 as "Cancel/Reschedule Appointment"
+    usecase UC4 as "View Medical Records"
+    usecase UC5 as "Update Medical Records"
+    usecase UC6 as "Manage Doctor Schedule"
+    usecase UC7 as "View Appointments"
+    usecase UC8 as "Generate Bill"
+    usecase UC9 as "Process Payment"
+    usecase UC10 as "Manage Users"
+    usecase UC11 as "Generate Reports"
+    usecase UC12 as "Register Patient"
+}
+
+Patient --> UC1
+Patient --> UC2
+Patient --> UC3
+Patient --> UC4
+Patient --> UC9
+
+Doctor --> UC1
+Doctor --> UC5
+Doctor --> UC6
+Doctor --> UC7
+
+Admin --> UC1
+Admin --> UC10
+Admin --> UC11
+
+Receptionist --> UC12
+Receptionist --> UC2
+Receptionist --> UC8
+
+UC2 ..> UC7: include
+UC8 ..> UC9: include
+@enduml

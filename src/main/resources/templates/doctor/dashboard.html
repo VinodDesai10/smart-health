@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header>
+    <h1>Doctor Dashboard</h1>
+    <div class="header-actions">
+        <a class="btn btn-logout" href="/auth/logout">Logout</a>
+    </div>
+</header>
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            <h3>Appointments</h3>
+            <p>View patient appointment queue and statuses.</p>
+            <a class="btn" href="/appointments/list">View Appointments</a>
+        </div>
+        <div class="card">
+            <h3>Schedule</h3>
+            <p>Set availability and manage working days.</p>
+            <a class="btn" href="/doctor/schedule">Manage Schedule</a>
+        </div>
+        <div class="card">
+            <h3>Patient Records</h3>
+            <p>Update and review patient medical records.</p>
+            <a class="btn" href="/medical-records/doctor/my">View Records</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

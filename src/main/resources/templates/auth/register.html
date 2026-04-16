@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div class="register-container">
+        <h2>🏥 Create Account</h2>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
+        <form method="post" action="/auth/register">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="accountType">Register As <span class="required">*</span></label>
+                    <select id="accountType" name="accountType" required>
+                        <option value="PATIENT" selected>Patient</option>
+                        <option value="DOCTOR">Doctor</option>
+                        <option value="ADMIN">Admin</option>
+                        <option value="RECEPTIONIST">Receptionist</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username <span class="required">*</span></label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input type="tel" id="phoneNumber" name="phoneNumber">
+                </div>
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dateOfBirth">Date of Birth</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth">
+                </div>
+                <div class="form-group full">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address"></textarea>
+                </div>
+                <div class="form-group full" id="doctorDetailsHeading">
+                    <h3 class="doctor-details-title">Doctor Details (required if you choose Doctor)</h3>
+                </div>
+                <div class="form-group doctor-only">
+                    <label for="specialization">Specialization</label>
+                    <input type="text" id="specialization" name="specialization" placeholder="e.g. Cardiology">
+                </div>
+                <div class="form-group doctor-only">
+                    <label for="licenseNumber">License Number</label>
+                    <input type="text" id="licenseNumber" name="licenseNumber" placeholder="Medical council license number">
+                </div>
+                <div class="form-group doctor-only">
+                    <label for="consultationFee">Consultation Fee</label>
+                    <input type="number" id="consultationFee" name="consultationFee" step="0.01" min="0" placeholder="e.g. 500">
+                </div>
+                <div class="form-group doctor-only">
+                    <label for="experience">Experience</label>
+                    <input type="text" id="experience" name="experience" placeholder="e.g. 8 years">
+                </div>
+                <div class="form-group full doctor-only">
+                    <label for="qualifications">Qualifications</label>
+                    <textarea id="qualifications" name="qualifications" placeholder="e.g. MBBS, MD"></textarea>
+                </div>
+                <div class="form-group full doctor-only">
+                    <label for="availability">Availability</label>
+                    <input type="text" id="availability" name="availability" placeholder="e.g. Mon-Fri, 10:00 AM - 4:00 PM">
+                </div>
+                <button type="submit">Register</button>
+            </div>
+        </form>
+        <div class="login-link">
+            Already have an account? <a href="/auth/login">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        const accountTypeSelect = document.getElementById('accountType');
+        const doctorOnlyFields = document.querySelectorAll('.doctor-only');
+        const doctorDetailsHeading = document.getElementById('doctorDetailsHeading');
+        const specializationInput = document.getElementById('specialization');
+        const licenseNumberInput = document.getElementById('licenseNumber');
+
+        function toggleDoctorFields() {
+            const isDoctor = accountTypeSelect.value === 'DOCTOR';
+
+            doctorOnlyFields.forEach(field => {
+                field.style.display = isDoctor ? 'block' : 'none';
+            });
+
+            doctorDetailsHeading.style.display = isDoctor ? 'block' : 'none';
+            specializationInput.required = isDoctor;
+            licenseNumberInput.required = isDoctor;
+        }
+
+        accountTypeSelect.addEventListener('change', toggleDoctorFields);
+        toggleDoctorFields();
+    </script>
+</body>
+</html>

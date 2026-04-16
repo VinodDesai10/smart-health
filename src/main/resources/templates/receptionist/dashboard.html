@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptionist Dashboard - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header>
+    <h1>Receptionist Dashboard</h1>
+    <div class="header-actions">
+        <a class="btn btn-logout" href="/auth/logout">Logout</a>
+    </div>
+</header>
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            <h3>Register Patient</h3>
+            <p>Create a new patient account at front desk.</p>
+            <a class="btn" href="/auth/register">Register Patient</a>
+        </div>
+        <div class="card">
+            <h3>Book Appointment</h3>
+            <p>Book appointments on behalf of patients.</p>
+            <a class="btn" href="/appointments/book">Book Appointment</a>
+        </div>
+        <div class="card">
+            <h3>Appointment Queue</h3>
+            <p>Track all scheduled or pending appointments.</p>
+            <a class="btn" href="/appointments/list">View Appointments</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

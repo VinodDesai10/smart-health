@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Hospital</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <header>
+        <h1>🏥 Smart Hospital Dashboard</h1>
+        <nav>
+            <a href="/appointments/book">Book Appointment</a>
+            <a href="/doctors/all">View Doctors</a>
+            <a href="/medical-records/patient/my">My Records</a>
+            <a href="/billing/patient/my">My Bills</a>
+            <a class="nav-button" href="/auth/logout">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>📅 Appointments</h3>
+                <p>Manage your medical appointments</p>
+                <a href="/appointments/list" class="btn">View Appointments</a>
+                <a href="/appointments/book" class="btn">Book New</a>
+            </div>
+            <div class="card">
+                <h3>👨‍⚕️ Doctors</h3>
+                <p>Find and contact medical professionals</p>
+                <a href="/doctors/all" class="btn">View All Doctors</a>
+            </div>
+            <div class="card">
+                <h3>📋 Medical Records</h3>
+                <p>Access your medical history and prescriptions</p>
+                <a href="/medical-records/patient/my" class="btn">View Records</a>
+            </div>
+            <div class="card">
+                <h3>💰 Billing</h3>
+                <p>View and pay your medical bills</p>
+                <a href="/billing/patient/my" class="btn">View Bills</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
